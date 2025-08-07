@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Libertinus Sans", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: url('./img/background.jpg') no-repeat center center/cover;
+}
+
+.container {
+    display: flex;
+    justify-content: center;    
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 0 20px;
+}
+
+.todo-app {
+    width: 100%;
+    max-width: 400px;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 30px;
+    color: #fff;
+    border-radius: 20px;
+    box-shadow: 0 0  100px rgba(0, 0, 0, 0.5);
+    border: 3px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(10px); /* Hiệu ứng mờ nền */
+}
+
+.todo-app h1 {
+    font-size: 2rem;
+}
+
+.input-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.input-area input {
+    flex: 1;
+    padding: 10px 17px;
+    border: none;
+    outline: none;
+    border-radius: 22px;
+    background-color: rgba(255, 194, 204, 0.3);
+    color: #fff;
+}
+
+.input-area button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+    padding: 8px;
+    border-radius: 50%;
+    color: #fff;
+    background: rgba(255, 194, 204, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.input-area button:hover {
+    transform: scale(1.1);
+    background-color: rgba(220, 37, 68, 0.3);
+}
+
+.input-area input::placeholder {
+    color: #fff;
+}
+
+.todos-container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+}
+
+#task-list {
+    width: 100%;
+}
+
+#task-list li {
+    display: flex;
+    align-content: center;
+    justify-content: space-between;
+    background-color: rgba(255, 194, 204, 0.3);
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    border-radius: 30px;
+    color: #fff;
+    position: relative;
+    transition: box-shadow 0.2s ease; /* Hiệu ứng chuyển tiếp khi hover */
+}
+
+#task-list li:hover {
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Hiệu ứng đổ bóng khi hover */
+}
+
+#task-list li .task-checkbox {
+    margin-right: 10px;
+    min-width: 25px;
+    height: 25px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: transparent; /* Nền trong suốt */
+    border-radius: 50%;
+    cursor: pointer;
+    appearance: none; /* Loại bỏ kiểu mặc định của checkbox */
+    transition: all 0.2s ease; /* Hiệu ứng chuyển tiếp khi hover */
+
+}
+
+#task-list li .task-checkbox:checked {
+    background-color: #ff6f91; /* Màu nền khi checkbox được chọn */
+    transform: scale(1.1); /* Hiệu ứng phóng to khi chọn */
+}
+
+#task-list li .task-checkbox:checked::before {
+    content: '\2714'; /* Biểu tượng checkmark */
+    color: #fff; /* Màu chữ của checkmark */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem;
+}
+
+#task-list li span {
+    flex: 1;
+    margin: auto;
+    word-wrap: break-word; /* Cho phép từ dài tự động xuống dòng */
+}
+
+#task-list li.completed span {
+    text-decoration: 2px line-through;
+    color: black;
+}
+
+.task-btns {
+    display: flex;
+    margin: auto;
+    gap: 10px;
+}
+
+.task-btns button{
+    background-color: rgba(255, 194, 209, 0.3);
+    border: none;
+    border-radius: 50%;
+    width: 23px;
+    height: 23px;
+    color: #fff;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.task-btns button:hover {
+    transform: scale(1.2);
+}
+
+.task-btns .btn-edit {
+    background-color: #ffb347; /* Màu nền cho nút sửa */
+}
+
+.task-btns .btn-delete {
+    background-color: #ff6f91; /* Màu nền cho nút xóa */
+}
+
+.start-container {
+    padding: 15px 20px;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+}
+
+.details {
+    width: 100%;
+}
+
+.details h3 {
+    color: #fff;
+
+}
+
+#progressbar {
+    width: 100%;
+    height: 7px;
+    background-color: rgba(255, 194, 204, 0.3);
+    border-radius: 20px ;
+    position: relative;
+    margin-top: 15px;
+}
+
+#progress {
+    width: 0%;
+    height: 100%;
+    background: #ff6f91;
+    border-radius: 20px;
+    transition: width 0.3s ease; /* Hiệu ứng chuyển tiếp khi thay đổi tiến độ */
+}
+
+/* .start-number {
+    
+} */
+
+#numbers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    background: #ff6f91;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    font-weight: bold;
+    border-radius: 50%;
+    font-size: 1.5rem;
+}
+
+.footer {
+    margin-top: 20px;
+    text-align: center;
+    color: #fff;
+    font-size: 0.8rem;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .container {
+        margin: 0 20px;
+        padding: 0 10px;
+    }
+    .todo-app {
+        padding: 1.5rem;
+        gap: 20px;
+    }
+    #numbers {
+        width: 60px;
+        height: 60px;
+        font-size: 1rem;
+    }
+    .input-area input {
+        font-size: 1rem;
+    }
+    #task-list li {
+        font-size: 1rem;
+    }
+}
